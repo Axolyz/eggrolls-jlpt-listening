@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.12"
-# dependencies = ["anki==26.9.4"]
+# dependencies = ["anki==26.9.4", "fonttools[woff]==4.61.1", "brotli==1.2.0"]
 # ///
 """Build an importable card-template preview from an upstream checkout."""
 
@@ -183,7 +183,7 @@ def export_deck(collection, upstream, deck_id, output, *, with_deck_configs=Fals
         )
         with ZipFile(package_path, "a") as package:
             package.write(upstream / "LICENSE", "licenses/eggrolls-LICENSE.txt")
-            package.write(font_asset(FONT_LICENSE), "licenses/genwan-OFL-1.1.txt")
+            package.write(font_asset(FONT_LICENSE), "licenses/genryu-OFL-1.1.txt")
             for filename in ("Apache-2.0.txt", "NOTICE.txt"):
                 package.write(TEMPLATES / "vendor" / filename, f"licenses/cloze-anything-{filename}")
             package.writestr(
@@ -192,8 +192,8 @@ def export_deck(collection, upstream, deck_id, output, *, with_deck_configs=Fals
                 "https://github.com/5mdld/anki-jlpt-decks\n\n"
                 "Cloze Anything v0.3 by Matthew Hayes, Apache-2.0.\n"
                 "https://github.com/matthayes/anki_cloze_anything/releases/tag/v0.3\n\n"
-                "GenWan Serif v2.100 by ButTaiwan, SIL Open Font License 1.1.\n"
-                "https://github.com/ButTaiwan/genwan-font/releases/tag/v2.100\n",
+                "GenRyu Serif v2.100 by ButTaiwan, SIL Open Font License 1.1.\n"
+                "https://github.com/ButTaiwan/genryu-font/releases/tag/v2.100\n",
             )
         package_path.replace(output)
 

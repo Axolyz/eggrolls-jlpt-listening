@@ -1,15 +1,16 @@
 /* NIPPON COLORS: https://nipponcolors.com/ */
 :root {
   color-scheme: light;
-  --jlpt-surround: #e7dac3;
-  --jlpt-paper: #f7f0dc; /* 鳥の子 × 白練 */
+  --jlpt-surround: #edebe5;
+  --jlpt-paper: #fcfaf2; /* 白練 */
   --fg: #302720;
   --fg-subtle: #675849;
-  --canvas-elevated: #fdf8ea;
-  --border: #b6a085;
-  --border-subtle: #d5c4a9;
-  --jlpt-control-border: #9a8369;
+  --canvas-elevated: #f5f4ee;
+  --border: #bdc0ba; /* 白鼠 */
+  --border-subtle: #deded6;
+  --jlpt-control-border: #89877e;
   --fg-highlight-orange: #ab3b3a; /* 真朱 */
+  --jlpt-replay-ink: var(--fg-subtle);
   --fg-highlight-teal: #355e54;
   --fg-highlight-blue: #3a5777;
   --fg-highlight-purple: #72506b;
@@ -17,7 +18,7 @@
   --jlpt-type-good-paper: #e3ead6;
   --jlpt-type-bad-ink: #8f3028;
   --jlpt-type-bad-paper: #f5ddd2;
-  --jlpt-type-missed-paper: #e8dfcc;
+  --jlpt-type-missed-paper: #e8e7df;
 }
 
 :root[data-jlpt-day-theme='sumi-paper'] {
@@ -31,8 +32,10 @@
   --border-subtle: var(--jlpt-surround);
   --jlpt-control-border: #727171;
   --fg-highlight-orange: var(--fg);
+  --jlpt-replay-ink: var(--fg-highlight-orange);
   --fg-highlight-teal: var(--fg);
   --fg-highlight-blue: var(--fg);
+  --jlpt-type-missed-paper: #e8dfcc;
   --jlpt-target-decoration: underline;
 }
 
@@ -46,9 +49,10 @@
   --fg-subtle: var(--jlpt-night-fg-subtle, #bcc8d3);
   --canvas-elevated: var(--jlpt-night-elevated, #172e49);
   --border: var(--jlpt-night-border, #415976);
-  --border-subtle: var(--jlpt-night-border-subtle, #304761);
+  --border-subtle: var(--jlpt-night-border-subtle, #3b526c);
   --jlpt-control-border: var(--jlpt-night-control-border, #8296aa);
   --fg-highlight-orange: var(--jlpt-night-accent, #f17c67); /* 珊瑚朱 */
+  --jlpt-replay-ink: var(--jlpt-night-replay-ink, var(--fg-highlight-orange));
   --fg-highlight-teal: var(--jlpt-night-teal, #a6cbb9);
   --fg-highlight-blue: var(--jlpt-night-blue, #a6bdd8);
   --fg-highlight-purple: var(--jlpt-night-purple, #c7afd0);
@@ -58,6 +62,10 @@
   --jlpt-type-bad-paper: var(--jlpt-night-type-bad-paper, #58312e);
   --jlpt-type-missed-paper: var(--jlpt-night-type-missed-paper, #354960);
   --jlpt-target-decoration: none;
+}
+
+:root[data-jlpt-night-theme='kon'] {
+  --jlpt-night-replay-ink: #a0b0c0;
 }
 
 :root:is(

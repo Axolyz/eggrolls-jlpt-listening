@@ -1,10 +1,9 @@
 """Derive the listening note type from the upstream Japanese–Chinese layout."""
 
 from pathlib import Path
-
-from card_fonts import with_genwan
-from cloze_hints import VISIBLE_HINT_CSS
 import re
+
+from cloze_hints import VISIBLE_HINT_CSS
 
 
 TEMPLATES = Path(__file__).parent / "templates"
@@ -113,6 +112,39 @@ def cloze_hint_markup(group, number):
     return f'<p class="JLPTHint" data-cloze-hint="{number}">{field(f"ClozeHint{group}")}</p>'
 
 
+def android_fonts(css):
+    faces = re.findall(r"@font-face[^{}]*\{[^{}]*\}", css)
+    optional = "\n\n".join(
+        face.replace("GenRyuMin2 ", "GenRyu Android ").replace("font-display: block", "font-display: optional")
+        for face in faces
+    )
+    return optional + """
+.android body,
+body.android,
+.android :lang(zh) {
+  font-family: 'GenRyu Android TW', serif;
+}
+.android :lang(ja),
+.android .VocabKanji :lang(ja) {
+  font-family: 'GenRyu Android JP', serif;
+}
+"""
+
+
+def use_genryu(css):
+    # Let Android use the bundled faces too. Keep the separate mobile layout rules.
+    css = re.sub(
+        r"(?:/\*[^*]*安卓平台使用系统默认字体[^*]*\*/\s*)?"
+        r"\.android body,\s*\.android :lang\(zh\),\s*\.android :lang\(ja\),\s*"
+        r"\.android \.VocabKanji :lang\(ja\)\s*\{\s*font-family:[^{}]+;\s*\}\s*",
+        "",
+        css,
+    )
+    css = re.sub(r"@font-face\s*\{[^{}]*['\"]Source Han Serif (?:CN|TW|JP)['\"][^{}]*\}\s*", "", css)
+    for region, replacement in (("CN", "TW"), ("TW", "TW"), ("JP", "JP")):
+        css = css.replace(f"Source Han Serif {region}", f"GenRyuMin2 {replacement}")
+    return css.replace("'GenRyuMin2 TW', 'GenRyuMin2 JP', 'GenRyuMin2 TW'", "'GenRyuMin2 TW', 'GenRyuMin2 JP'")
+
 
 class CardTemplates:
     def __init__(self, upstream_source):
@@ -134,10 +166,12 @@ class CardTemplates:
             "   verdigris 緑青 · ukiyoe 浮世絵\n"
             "*/\n\n"
         )
+        fonts = (TEMPLATES / "genryu.css").read_text(encoding="utf-8")
         self.css = "\n".join((
             settings,
-            with_genwan(read_asset(folder, "styles.css")),
-            (TEMPLATES / "genwan.css").read_text(encoding="utf-8"),
+            use_genryu(read_asset(folder, "styles.css")),
+            fonts,
+            android_fonts(fonts),
             (TEMPLATES / "palette.css").read_text(encoding="utf-8"),
             (TEMPLATES / "additions.css").read_text(encoding="utf-8"),
             VISIBLE_HINT_CSS,

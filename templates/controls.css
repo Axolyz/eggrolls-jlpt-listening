@@ -1,5 +1,4 @@
-/* Shared desktop review controls. */
-:is(.JLPTReplay, .GrammarAudio) .replay-button {
+.JLPTReplay .replay-button {
   display: inline-grid;
   place-items: center;
   min-width: 44px;
@@ -9,20 +8,23 @@
   vertical-align: middle;
 }
 
-:is(.JLPTInput, .GrammarType) input#typeans:focus-visible,
-:is(.JLPTReplay, .GrammarAudio) .replay-button:focus-visible,
-:is(.JLPTCard, .GrammarCard) .LocalRemarks button:focus-visible {
-  outline: 2px solid var(--fg-highlight-orange);
+.JLPTInput input#typeans:focus-visible,
+.JLPTReplay .replay-button:focus-visible,
+.JLPTSurface .Search:focus-visible,
+.JLPTMoreExamples > summary:focus-visible,
+.JLPTCard .LocalRemarks button:focus-visible {
+  /* Anki's base stylesheet suppresses button outlines with !important. */
+  outline: 2px solid var(--fg-highlight-orange) !important;
   outline-offset: 3px;
 }
 
-:is(.JLPTInput, .GrammarType) :is(.typeGood, .typeBad, .typeMissed) {
+.JLPTInput :is(.typeGood, .typeBad, .typeMissed) {
   padding: 0.1em 0.24em;
   border-radius: 0.22em;
 }
-:is(.JLPTInput, .GrammarType) .typeGood { color: var(--jlpt-type-good-ink); background: var(--jlpt-type-good-paper); }
-:is(.JLPTInput, .GrammarType) .typeBad { color: var(--jlpt-type-bad-ink); background: var(--jlpt-type-bad-paper); }
-:is(.JLPTInput, .GrammarType) .typeMissed { color: var(--fg); background: var(--jlpt-type-missed-paper); }
+.JLPTInput .typeGood { color: var(--jlpt-type-good-ink); background: var(--jlpt-type-good-paper); }
+.JLPTInput .typeBad { color: var(--jlpt-type-bad-ink); background: var(--jlpt-type-bad-paper); }
+.JLPTInput .typeMissed { color: var(--fg); background: var(--jlpt-type-missed-paper); }
 
 .JLPTSurface > .JLPTMoreExamples {
   border-top: 1px solid var(--border-subtle);
@@ -43,7 +45,6 @@
   font-size: 0.9em;
   color: var(--fg-subtle);
 }
-.GrammarCard > .LocalRemarks { margin-block: 1em 0.5em; }
 .LocalRemarks p { margin: 0 0 0.35em; }
 .LocalRemarks button {
   background: transparent;

@@ -19,7 +19,7 @@
 
 打开构建生成的 `dist/eggrolls-jlpt-listening.apkg`。导入时可勾选「导入牌组选项预设」，使用包内的新卡顺序。牌组包含录音和字体。
 
-在「卡片模板 → 样式」顶部可设置简繁、输入框、播放速度和日夜配色。白天默认真朱，夜间默认紺 × 珊瑚朱。文字使用源雲明體月版和源雲明朝。桌面用户还可以安装 [倍速插件源码](desktop_audio_speed.py)，让原生自动播放读取同一个速度设置。
+在「卡片模板 → 样式」顶部可设置简繁、输入框、播放速度和日夜配色。白天默认真朱，夜间默认紺 × 珊瑚朱。文字使用源流明體月版和源流明朝。随牌组附带精简版字体，少量字由系统字体显示。安卓端在字体未及时就绪时直接用系统字体显示当前页面。桌面用户还可以安装 [倍速插件源码](desktop_audio_speed.py)，让原生自动播放读取同一个速度设置。
 
 ## 跟随上游构建
 
@@ -34,4 +34,4 @@ uv run build_deck.py --upstream ../anki-jlpt-decks
 
 ## 来源
 
-词汇和录音来自 [egg rolls JLPT 牌组](https://github.com/5mdld/anki-jlpt-decks)，适用 [CC BY-NC 4.0](UPSTREAM-LICENSE.txt)。完形渲染使用 [Cloze Anything v0.3](https://github.com/matthayes/anki_cloze_anything)，适用 Apache 2.0。字体来自 [源雲字体](https://github.com/ButTaiwan/genwan-font)，适用 SIL Open Font License 1.1。配色参考 [NIPPON COLORS](https://nipponcolors.com/)。
+词汇和录音来自 [egg rolls JLPT 牌组](https://github.com/5mdld/anki-jlpt-decks)，适用 [CC BY-NC 4.0](UPSTREAM-LICENSE.txt)。完形渲染使用 [Cloze Anything v0.3](https://github.com/matthayes/anki_cloze_anything)，适用 Apache 2.0。字体来自 [源流字体](https://github.com/ButTaiwan/genryu-font)，适用 SIL Open Font License 1.1。配色参考 [NIPPON COLORS](https://nipponcolors.com/)。

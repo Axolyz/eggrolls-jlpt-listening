@@ -5,7 +5,7 @@
 
 .JLPTCard {
   --canvas: var(--jlpt-paper);
-  --svg-path: var(--fg-highlight-orange);
+  --svg-path: var(--jlpt-replay-ink);
   color: var(--fg);
 }
 
@@ -95,26 +95,6 @@
   font: inherit;
 }
 
-.JLPTSurface :is(input#typeans, .replay-button, .Search):focus-visible {
-  outline: 2px solid var(--fg-highlight-orange);
-  outline-offset: 2px;
-}
-
-.JLPTInput .typeGood {
-  color: var(--jlpt-type-good-ink);
-  background: var(--jlpt-type-good-paper);
-}
-
-.JLPTInput .typeBad {
-  color: var(--jlpt-type-bad-ink);
-  background: var(--jlpt-type-bad-paper);
-}
-
-.JLPTInput .typeMissed {
-  color: var(--fg);
-  background: var(--jlpt-type-missed-paper);
-}
-
 .JLPTInput {
   display: var(--jlpt-input-display, block);
 }
@@ -139,9 +119,15 @@
 
 .JLPTReplay button.replay-button {
   appearance: none;
+  font: inherit;
   padding: 0;
   border: 0;
   background: none;
+  box-shadow: none;
+}
+
+.JLPTReplay .replay-button svg circle {
+  fill: none;
 }
 
 .JLPTCard .SentenceList {

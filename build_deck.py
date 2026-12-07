@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.12"
-# dependencies = ["anki==26.9.4"]
+# dependencies = ["anki==26.9.4", "fonttools[woff]==4.61.1", "brotli==1.2.0"]
 # ///
 """Build a clean full deck and an audit from an egg rolls v3.5 source checkout."""
 

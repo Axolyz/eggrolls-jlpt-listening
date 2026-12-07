@@ -1,0 +1,47 @@
+/* Block the first paint of webfont text while the bundled fonts load. */
+@font-face {
+  font-family: 'GenRyuMin2 TW';
+  src: url('_genryumin2tw-m-core.woff2') format('woff2');
+  font-weight: 500;
+  font-display: block;
+}
+
+@font-face {
+  font-family: 'GenRyuMin2 JP';
+  src: url('_genryumin2jp-m-core.woff2') format('woff2');
+  font-weight: 500;
+  font-display: block;
+}
+
+@font-face {
+  font-family: 'GenRyuMin2 JP';
+  src: url('_genryumin2jp-sb-core.woff2') format('woff2');
+  font-weight: 600;
+  font-display: block;
+}
+
+@font-face {
+  font-family: 'GenRyuMin2 TW';
+  src: url('_genryumin2tw-sb-core.woff2') format('woff2');
+  font-weight: 600;
+  font-display: block;
+}
+
+@font-face {
+  font-family: 'GenRyuMin2 JP';
+  src: url('_genryumin2jp-b-core.woff2') format('woff2');
+  font-weight: 700;
+  font-display: block;
+}
+
+@font-face {
+  font-family: 'GenRyuMin2 TW';
+  src: url('_genryumin2tw-b-core.woff2') format('woff2');
+  font-weight: 700;
+  font-display: block;
+}
+
+/* Synthetic weight can produce hollow glyphs in Chromium. */
+.card {
+  font-synthesis-weight: none;
+}
